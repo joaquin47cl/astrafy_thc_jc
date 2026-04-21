@@ -1,0 +1,25 @@
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select net_sales
+from `astrafy-thc-joaquincerdan`.`astrafy_thc_staging`.`stg_sales`
+where net_sales is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test

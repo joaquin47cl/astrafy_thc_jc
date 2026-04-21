@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: exercise_1
+    description: "Total number of orders in 2023."
+    columns:
+      - name: total_orders
+        description: "Total number of orders placed in 2023."
+
+  - name: exercise_2
+    description: "Number of orders per month in 2023."
+    columns:
+      - name: month_number
+        description: "Month number (1=January, 12=December)."
+      - name: month_name
+        description: "Month name in English."
+      - name: total_orders
+        description: "Total number of orders placed in that month."
+
+  - name: exercise_3
+    description: "Average number of products per order for each month in 2023."
+    columns:
+      - name: month_number
+        description: "Month number (1=January, 12=December)."
+      - name: month_name
+        description: "Month name in English."
+      - name: avg_products_per_order
+        description: "Average quantity of products per order in that month."
+
+  - name: exercise_4
+    description: "One row per order for 2022 and 2023 with an additional column for the total quantity of products."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Date when the order was placed."
+        tests:
+          - not_null
+      - name: net_sales
+        description: "Net sales amount for the order."
+      - name: qty_product
+        description: "Total quantity of products in the order."
+
+  - name: exercise_5
+    description: "One row per order for 2023 with the order segmentation based on the customer purchase history in the past 12 months."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Date when the order was placed."
+        tests:
+          - not_null
+      - name: previous_orders_count
+        description: "Number of orders placed by the customer in the 12 months prior to this order."
+      - name: order_segmentation
+        description: "Segment of the order: New (1st order in 12 months), Returning (2nd to 4th order), VIP (5th or more)."
+
+  - name: exercise_6
+    description: "One row per order for 2023 with the order segmentation column."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Date when the order was placed."
+        tests:
+          - not_null
+      - name: net_sales
+        description: "Net sales amount for the order."
+      - name: order_segmentation
+        description: "Segment of the order: New (1st order in 12 months), Returning (2nd to 4th order), VIP (5th or more)."
+  - name: sales_detail
+    description: "Sales data at product line level for 2022 and 2023. Intended for external consumption."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        tests:
+          - not_null
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Date when the order was placed."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Unique identifier for each product."
+        tests:
+          - not_null
+      - name: net_sales
+        description: "Net sales amount for this product line."
+      - name: qty
+        description: "Quantity of this product in the order."

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_products_per_order
+    description: "Intermediate model that calculates the total quantity of products per order. One row per order."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        tests:
+          - unique
+          - not_null
+      - name: qty_product
+        description: "Total quantity of products in the order."
+        tests:
+          - not_null
